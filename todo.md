@@ -317,3 +317,20 @@
 ## Sellable Template Planning
 - [ ] Document architecture decisions that support template separation (personal data vs structure)
 - [ ] Plan template packaging approach (strip personal data, add sample/placeholder content)
+
+## Equipment & Machinery — November/December 2026 Batch
+- [x] Add a separate Equipment & Machinery manual category with 14 equipment entries and 21 deduplicated photos from the November 20 and December 1 batches
+- [x] Preserve owner corrections: spring-loaded clay target thrower/manual trap and Tecumseh-powered walk-behind weed eater; keep pressure washer separate
+- [x] Store upright, full-frame web copies in managed storage, with original filenames, hashes, captions and item grouping tracked in GitHub; preserve originals outside the project
+- [x] Add verified Rhino SE6 operator/parts references, official Big Tex dump-trailer-family manual, Subaru EA190V engine-only PDF mirror, and Morbark's official manual-request link directly after the respective item photos; clearly label coverage and serial/version limitations
+- [ ] **Wood Splitter (priority):** Take readable splitter manufacturer/model/serial and engine identification-plate photos, then find the correct machine and engine manuals; do not select by color or assumed tonnage
+- [ ] **Morbark 2070:** Record serial number and engine identification; request the historical Model 2070/E-Z Beever manual from Morbark (no request sent yet)
+- [ ] **Rhino SE6:** Record serial/year and verify applicability of the May 2005 SE6-33916-onward operator manual and July 2002 parts reference
+- [ ] **Big Tex 14LX:** Record VIN/year and verify family-manual applicability; retain label GVWR 14,000 lb and net payload 9,860 lb evenly distributed
+- [ ] **Weed Eater:** Record the trimmer's make/model and stamped Tecumseh engine model/serial; Vector XL/C is only the currently documented label
+- [ ] **Pressure Washer:** Record washer/pump make/model, pressure/flow label and engine serial; the linked Subaru manual covers the engine only
+- [ ] **Unconfirmed Attachments:** Confirm the tow-behind spiked roller/aerator and auger/post-hole attachment identities
+- [ ] **Other Equipment:** Record readable maker/model plates for blade, landscape rake, cultivator, disc harrow, pallet forks and clay target thrower; record the forks' rated capacity
+- [ ] **Equipment Record Details:** Confirm exact storage locations, working condition, purchase dates and actual service history before assigning maintenance schedules or replacement dates
+- [x] **Equipment Back-Test:** Add focused batch/gallery and public-storage fallback tests; verify all 21 managed-storage photos against their web hashes, preserve all 19 existing manual sections and live-data inventories, and verify phone/desktop navigation and gallery behavior
+- [ ] **Template Storage Origin:** Replace the San Juan-specific development public-storage origin when packaging a sellable template

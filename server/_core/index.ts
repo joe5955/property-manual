@@ -7,6 +7,7 @@ import { registerOAuthRoutes } from "./oauth";
 import { appRouter } from "../routers";
 import { createContext } from "./context";
 import { serveStatic, setupVite } from "./vite";
+import { registerPublicStorageRoute } from "../publicStorageRoute";
 
 function isPortAvailable(port: number): Promise<boolean> {
   return new Promise(resolve => {
@@ -35,6 +36,8 @@ async function startServer() {
   app.use(express.urlencoded({ limit: "50mb", extended: true }));
   // OAuth callback under /api/oauth/callback
   registerOAuthRoutes(app);
+  // Public assets need a fallback in legacy previews before Vite serves index.html.
+  if (process.env.NODE_ENV === "development") registerPublicStorageRoute(app);
   // tRPC API
   app.use(
     "/api/trpc",

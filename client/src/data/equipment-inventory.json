@@ -1,0 +1,622 @@
+{
+  "sectionId": "equipment-machinery",
+  "title": "Equipment & Machinery",
+  "sourceBatches": [
+    "2026-11-20",
+    "2026-12-01"
+  ],
+  "recordedDate": "2026-12-02",
+  "items": [
+    {
+      "id": "hydraulic-wood-splitter",
+      "title": "Hydraulic Wood Splitter",
+      "status": "Equipment type confirmed; make and model unknown",
+      "evidence": "Owner identified this as the wood splitter. The photos show a yellow horizontal hydraulic splitter with red wheel fenders and a separate combustion engine.",
+      "details": [
+        "Manufacturer, model, splitting force and engine identification are not yet confirmed."
+      ],
+      "pending": "Photograph the splitter's identification plate and the engine model/serial plate. Do not select a manual by paint color or presumed tonnage.",
+      "manualNote": "Manual pending — a matching wood-splitter manual is a priority once the machine and engine labels are identified.",
+      "photos": [
+        {
+          "sourceFilename": "0314fea7-7d37-44df-b697-04e9d811ddce566178622054610793.jpg",
+          "caption": "Hydraulic wood splitter — overall view",
+          "sourceSha256": "7037c99d749eb97eadc7a38217e6df3e614a8fecae75456a0183d4cdece268de",
+          "sourceBytes": 4963326,
+          "sourceSize": [
+            4080,
+            3072
+          ],
+          "sourceExifOrientation": 1,
+          "webFilename": "hydraulic-wood-splitter-01.jpg",
+          "webSha256": "05d986e3f09ee0b7d228672fc741eb0f4e0fa616473baae4b7801d272270a41b",
+          "webBytes": 1813928,
+          "width": 3000,
+          "height": 2259,
+          "preparation": "EXIF-normalized; full frame retained; maximum 3000 pixels; metadata stripped",
+          "url": "/manus-storage/public/hydraulic-wood-splitter-01_7348657e.jpg"
+        },
+        {
+          "sourceFilename": "daf722f0-cc95-443e-b1aa-e2e4bfa230d25988047736620577733.jpg",
+          "caption": "Hydraulic wood splitter — additional view",
+          "sourceSha256": "ed2ef2f41ec800c8636e49eab110785e4971f6c42bf1dc4392e0daf3d9c07f87",
+          "sourceBytes": 5155149,
+          "sourceSize": [
+            4080,
+            3072
+          ],
+          "sourceExifOrientation": 1,
+          "webFilename": "hydraulic-wood-splitter-02.jpg",
+          "webSha256": "4d52363d4a8565a20c8ccc8ff4e3d0bb3def2fc9287eda9830adf99056977aed",
+          "webBytes": 1880637,
+          "width": 3000,
+          "height": 2259,
+          "preparation": "EXIF-normalized; full frame retained; maximum 3000 pixels; metadata stripped",
+          "url": "/manus-storage/public/hydraulic-wood-splitter-02_ff078d53.jpg"
+        }
+      ]
+    },
+    {
+      "id": "tractor-rear-grading-blade",
+      "title": "Tractor Rear Grading Blade",
+      "status": "Equipment type identified; make and model unknown",
+      "evidence": "Owner called this the blade; recorded as a tractor rear grading blade from the supplied photo.",
+      "details": [
+        "Manufacturer, model and blade width are not yet confirmed."
+      ],
+      "pending": "Record the manufacturer's plate, blade width and tractor attachment details.",
+      "manualNote": "Manual pending — make and model needed for an exact match.",
+      "photos": [
+        {
+          "sourceFilename": "8f11f9fa-3379-44c3-aa72-17546b39e0b5238591568645745340_compressed.jpg",
+          "caption": "Tractor rear grading blade — overall view",
+          "sourceSha256": "c07e62a2366d4d5c3bc27475c30825842ae0f0280f6eae1c14be0d592af8b0d4",
+          "sourceBytes": 1053978,
+          "sourceSize": [
+            1920,
+            1445
+          ],
+          "sourceExifOrientation": 1,
+          "webFilename": "tractor-rear-grading-blade-01.jpg",
+          "webSha256": "b3c1d63563cc12a68187bea39246a80607d8730c3258305438b5fedded1de996",
+          "webBytes": 1124411,
+          "width": 1920,
+          "height": 1445,
+          "preparation": "EXIF-normalized; full frame retained; maximum 3000 pixels; metadata stripped",
+          "url": "/manus-storage/public/tractor-rear-grading-blade-01_fc4d4b2f.jpg"
+        }
+      ]
+    },
+    {
+      "id": "tractor-landscape-rake",
+      "title": "Tractor Landscape Rake",
+      "status": "Equipment type identified; make and model unknown",
+      "evidence": "Recorded from the supplied photos as a tractor landscape rake. York rake is an alternative generic name here, not a confirmed manufacturer.",
+      "details": [
+        "Manufacturer, model and working width are not yet confirmed."
+      ],
+      "pending": "Record the identification plate, working width and attachment details.",
+      "manualNote": "Manual pending — make and model needed for an exact match.",
+      "photos": [
+        {
+          "sourceFilename": "9ee75f2a-2725-4dda-b2d9-7c444352f3b26597639578741280247_compressed.jpg",
+          "caption": "Tractor landscape rake — overall view",
+          "sourceSha256": "6e7b8b9e32bca8cb833a16a5cb26a41bee527ddb1baacaaf2063468b9818d35a",
+          "sourceBytes": 921472,
+          "sourceSize": [
+            1920,
+            1445
+          ],
+          "sourceExifOrientation": 1,
+          "webFilename": "tractor-landscape-rake-01.jpg",
+          "webSha256": "6a6b64d6adc98fb57999713a2bd24a396ba1a28ab680edb8d734182e850d43ae",
+          "webBytes": 987794,
+          "width": 1920,
+          "height": 1445,
+          "preparation": "EXIF-normalized; full frame retained; maximum 3000 pixels; metadata stripped",
+          "url": "/manus-storage/public/tractor-landscape-rake-01_2e76e1ce.jpg"
+        },
+        {
+          "sourceFilename": "7895423f-bed7-449e-847b-f7784f4fb7752633074797548029080_compressed.jpg",
+          "caption": "Tractor landscape rake — additional view",
+          "sourceSha256": "5bcab78952648abe2b140a0a04bb55f0cb9d33d4176a89a68b21af0516d78abc",
+          "sourceBytes": 1070663,
+          "sourceSize": [
+            1920,
+            1445
+          ],
+          "sourceExifOrientation": 1,
+          "webFilename": "tractor-landscape-rake-02.jpg",
+          "webSha256": "b8b0ff4a80111fd210ea01016dc394064ec8ae6a6a14b1c668eeef2f36dbc5d6",
+          "webBytes": 1138080,
+          "width": 1920,
+          "height": 1445,
+          "preparation": "EXIF-normalized; full frame retained; maximum 3000 pixels; metadata stripped",
+          "url": "/manus-storage/public/tractor-landscape-rake-02_03481594.jpg"
+        }
+      ]
+    },
+    {
+      "id": "rhino-se6-rotary-mower",
+      "title": "Rhino SE6 Rotary Mower / Brush Cutter",
+      "status": "Manufacturer and model confirmed from visible marking",
+      "evidence": "The supplied equipment photo shows Rhino SE6.",
+      "details": [
+        "Manufacturer: Rhino. Model: SE6.",
+        "Serial number, year and drivetrain configuration have not yet been recorded."
+      ],
+      "pending": "Record the serial plate and confirm which manual revision applies to this mower.",
+      "manualNote": "SE6 operator and parts references found. Confirm the serial number before treating either edition as applicable to this unit.",
+      "photos": [
+        {
+          "sourceFilename": "8502d3e9-5f63-4c4d-8919-f168a3bc8de61940365908460166730.jpg",
+          "caption": "Rhino SE6 rotary mower / brush cutter — overall view",
+          "sourceSha256": "ee0fa2e93dab0f2b476f70a361955e7c3a31e70e5236b110d8b34a74fd2fe9b6",
+          "sourceBytes": 5189212,
+          "sourceSize": [
+            4080,
+            3072
+          ],
+          "sourceExifOrientation": 1,
+          "webFilename": "rhino-se6-rotary-mower-01.jpg",
+          "webSha256": "31ad971a4b9a97da959f9cd3712778fb101022ac569261845796a6cd2e512a83",
+          "webBytes": 1919626,
+          "width": 3000,
+          "height": 2259,
+          "preparation": "EXIF-normalized; full frame retained; maximum 3000 pixels; metadata stripped",
+          "url": "/manus-storage/public/rhino-se6-rotary-mower-01_a0e8c66d.jpg"
+        }
+      ],
+      "manuals": [
+        {
+          "kind": "operator",
+          "title": "Rhino SE6 operator manual — May 2005 viewer",
+          "url": "https://www.manualslib.com/manual/18458/Rhino-Fc-0007.html",
+          "note": "Third-party viewer; the reproduced cover identifies Rhino SE6, part 00768614C, May 2005, effective serial SE6-33916 through Current as stated in that edition. Despite the FC-0007 URL label, its SE6 cover was verified. This mower’s serial/year are unknown; applicability is not confirmed."
+        },
+        {
+          "kind": "parts",
+          "title": "SE 4,5,6 & 7 parts manual — July 2002 PDF",
+          "url": "https://my.mcconnel.com/wp-content/uploads/pdf-manuals/pdf-operator-manuals/rotary-mowers-operator-manuals/SE-Mowers-Parts-Manual.pdf",
+          "note": "McConnel-hosted parts reference including SE6 and Rhino decals; not operating instructions. Check production/region and component differences against this mower."
+        }
+      ],
+      "manualVerifiedDate": "2026-12-02"
+    },
+    {
+      "id": "tractor-spring-tine-cultivator",
+      "title": "Tractor Spring-Tine Cultivator",
+      "status": "Equipment type identified; make and model unknown",
+      "evidence": "Recorded from the supplied photo as a tractor spring-tine cultivator.",
+      "details": [
+        "Manufacturer, model and working width are not yet confirmed."
+      ],
+      "pending": "Record the identification plate and attachment details.",
+      "manualNote": "Manual pending — make and model needed for an exact match.",
+      "photos": [
+        {
+          "sourceFilename": "6fbe308e-10fa-4084-8fa0-b049598b1919609215831650692727_compressed.jpg",
+          "caption": "Tractor spring-tine cultivator — overall view",
+          "sourceSha256": "786959bcc6056f2cd73063a5a62c3de54641ca888b28d702d0d5f3c6d16b0e7e",
+          "sourceBytes": 970862,
+          "sourceSize": [
+            1920,
+            1445
+          ],
+          "sourceExifOrientation": 1,
+          "webFilename": "tractor-spring-tine-cultivator-01.jpg",
+          "webSha256": "15235a3b3e2ff8920962d950df560d9aae74b92d7c69d3ea064be3218cb01820",
+          "webBytes": 1041508,
+          "width": 1920,
+          "height": 1445,
+          "preparation": "EXIF-normalized; full frame retained; maximum 3000 pixels; metadata stripped",
+          "url": "/manus-storage/public/tractor-spring-tine-cultivator-01_3692f353.jpg"
+        }
+      ]
+    },
+    {
+      "id": "tow-behind-spiked-roller",
+      "title": "Tow-Behind Spiked Roller / Aerator",
+      "status": "Identification pending owner confirmation",
+      "evidence": "The supplied photo suggests a tow-behind spiked roller or lawn/soil aerator; its intended purpose has not been confirmed by the owner.",
+      "details": [
+        "Equipment name, manufacturer, model and intended use remain unconfirmed."
+      ],
+      "pending": "Confirm the equipment's purpose and record any identification plate before matching a manual.",
+      "manualNote": "Manual pending — identification not yet confirmed.",
+      "photos": [
+        {
+          "sourceFilename": "a6bdf962-4e49-4bfe-a9d6-605a32cacc148345466885395316900_compressed.jpg",
+          "caption": "Tow-behind spiked roller / aerator — tentative identification",
+          "sourceSha256": "cb41832aed79c405e9fc546e42bbee7d5d9772568c88c2d9528d16f64a27b24b",
+          "sourceBytes": 1021139,
+          "sourceSize": [
+            1920,
+            1445
+          ],
+          "sourceExifOrientation": 1,
+          "webFilename": "tow-behind-spiked-roller-01.jpg",
+          "webSha256": "e03b4ba1d5695f8abb2458e5074984debf40882bd8f10ef4b766b7e6d9354fef",
+          "webBytes": 1082410,
+          "width": 1920,
+          "height": 1445,
+          "preparation": "EXIF-normalized; full frame retained; maximum 3000 pixels; metadata stripped",
+          "url": "/manus-storage/public/tow-behind-spiked-roller-01_394929fe.jpg"
+        }
+      ]
+    },
+    {
+      "id": "pallet-fork-attachment",
+      "title": "Pallet Fork Attachment",
+      "status": "Equipment type identified; make, model and load rating unknown",
+      "evidence": "Recorded from the supplied photo as a pallet fork attachment.",
+      "details": [
+        "Manufacturer, model, attachment compatibility and rated load are not yet confirmed.",
+        "No safe lifting capacity has been established from the photo."
+      ],
+      "pending": "Record the manufacturer's rating plate and compatible loader/tractor information.",
+      "manualNote": "Manual pending — make, model and rated capacity needed.",
+      "photos": [
+        {
+          "sourceFilename": "7caba5e2-d510-4160-894d-ee942ad792fc5144412230340053059.jpg",
+          "caption": "Pallet fork attachment — overall view",
+          "sourceSha256": "9579cc3735712f8ecf73068b803da24cb7ff7a06ab4e4b1b59f9a92e3e8eeacc",
+          "sourceBytes": 5104804,
+          "sourceSize": [
+            4080,
+            3072
+          ],
+          "sourceExifOrientation": 1,
+          "webFilename": "pallet-fork-attachment-01.jpg",
+          "webSha256": "64b12b036b8fd1831c01d9b1d95eb49e6e125554edd3f8f66541b3e6443cb609",
+          "webBytes": 1834104,
+          "width": 3000,
+          "height": 2259,
+          "preparation": "EXIF-normalized; full frame retained; maximum 3000 pixels; metadata stripped",
+          "url": "/manus-storage/public/pallet-fork-attachment-01_2bef0a02.jpg"
+        }
+      ]
+    },
+    {
+      "id": "tractor-disc-harrow",
+      "title": "Tractor Disc Harrow",
+      "status": "Equipment type identified; make and model unknown",
+      "evidence": "Recorded from the supplied photo as a tractor disc harrow. Identification plates were visible but not legibly read in the earlier review.",
+      "details": [
+        "Manufacturer, model and working width are not yet confirmed."
+      ],
+      "pending": "Take a close, readable photo of the identification plate and record attachment details.",
+      "manualNote": "Manual pending — a legible identification plate is needed.",
+      "photos": [
+        {
+          "sourceFilename": "ede43107-4cc9-4b88-bb88-debbe9116c264795918163930292877_compressed.jpg",
+          "caption": "Tractor disc harrow — overall view",
+          "sourceSha256": "afc4791d4d6da5afeed3e9e577dfa34063cfc7b29342b888d970831166497554",
+          "sourceBytes": 869833,
+          "sourceSize": [
+            1920,
+            1445
+          ],
+          "sourceExifOrientation": 1,
+          "webFilename": "tractor-disc-harrow-01.jpg",
+          "webSha256": "1aaf029975aad7b7efdf4b92d3e7a655966da9aa5a1864f22376b4f5067f05c0",
+          "webBytes": 937762,
+          "width": 1920,
+          "height": 1445,
+          "preparation": "EXIF-normalized; full frame retained; maximum 3000 pixels; metadata stripped",
+          "url": "/manus-storage/public/tractor-disc-harrow-01_1e936dd7.jpg"
+        }
+      ]
+    },
+    {
+      "id": "auger-post-hole-attachment",
+      "title": "Auger / Post-Hole Digging Attachment",
+      "status": "Identification pending owner confirmation",
+      "evidence": "Tentatively identified from the supplied photo as an auger / post-hole digging attachment; the owner has not yet confirmed the identification.",
+      "details": [
+        "Equipment type, manufacturer, model and attachment specifications remain unconfirmed."
+      ],
+      "pending": "Confirm what this attachment is and record any readable identification plate.",
+      "manualNote": "Manual pending — identification not yet confirmed.",
+      "photos": [
+        {
+          "sourceFilename": "d6084fbd-84c4-48e7-b651-df8d342952af5773759609715361509_compressed.jpg",
+          "caption": "Auger / post-hole digging attachment — tentative identification",
+          "sourceSha256": "dd8f500a759ed299d24075b27f393b0d5cbdf306bd1deb4612b6ffc1dc38d2ad",
+          "sourceBytes": 836896,
+          "sourceSize": [
+            1920,
+            1445
+          ],
+          "sourceExifOrientation": 1,
+          "webFilename": "auger-post-hole-attachment-01.jpg",
+          "webSha256": "fa0e8833e9498fb415ad9b7025485718dc72d128e7da83e9d14a46739cc4e9d4",
+          "webBytes": 900839,
+          "width": 1920,
+          "height": 1445,
+          "preparation": "EXIF-normalized; full frame retained; maximum 3000 pixels; metadata stripped",
+          "url": "/manus-storage/public/auger-post-hole-attachment-01_42cf368e.jpg"
+        }
+      ]
+    },
+    {
+      "id": "clay-target-thrower",
+      "title": "Spring-Loaded Clay Target Thrower / Manual Trap",
+      "status": "Equipment purpose confirmed by owner; make and model unknown",
+      "evidence": "Owner clarified that this spring-loaded item throws clay discs for shotgun target shooting.",
+      "details": [
+        "This entry is for equipment identification and maintenance records only.",
+        "Manufacturer and model have not yet been recorded."
+      ],
+      "pending": "Record the manufacturer's markings and model. No operating instructions have been added.",
+      "manualNote": "Manual pending — make and model needed for an exact match.",
+      "photos": [
+        {
+          "sourceFilename": "a3ae23a5-9628-439d-8f99-8dace8517db82886763887066067937_compressed.jpg",
+          "caption": "Spring-loaded clay target thrower / manual trap — overall view",
+          "sourceSha256": "950a6bc624f709ee8f16af08170036d12e552517ff9e7ea04a7b19c627b2939d",
+          "sourceBytes": 971494,
+          "sourceSize": [
+            1920,
+            1445
+          ],
+          "sourceExifOrientation": 1,
+          "webFilename": "clay-target-thrower-01.jpg",
+          "webSha256": "e50e514504b7dc53edc5306cf27059dd23bfa513ffddbccdfb7550429160c3ef",
+          "webBytes": 1034778,
+          "width": 1920,
+          "height": 1445,
+          "preparation": "EXIF-normalized; full frame retained; maximum 3000 pixels; metadata stripped",
+          "url": "/manus-storage/public/clay-target-thrower-01_05aa66a5.jpg"
+        },
+        {
+          "sourceFilename": "688c857a-82ce-4b1e-9a10-6b18055e029f9140561637400903495_compressed.jpg",
+          "caption": "Spring-loaded clay target thrower / manual trap — additional view",
+          "sourceSha256": "6d42faccc538ad39481c011c9b84f780cc48ff169678ecd5796ee0bb66908d3a",
+          "sourceBytes": 1009071,
+          "sourceSize": [
+            1920,
+            1445
+          ],
+          "sourceExifOrientation": 1,
+          "webFilename": "clay-target-thrower-02.jpg",
+          "webSha256": "cd8db2a635a6434a04e37fb44bfe13fa9fbe297cd8aa861766ad92ccdafb77f1",
+          "webBytes": 1074386,
+          "width": 1920,
+          "height": 1445,
+          "preparation": "EXIF-normalized; full frame retained; maximum 3000 pixels; metadata stripped",
+          "url": "/manus-storage/public/clay-target-thrower-02_fac916d4.jpg"
+        }
+      ]
+    },
+    {
+      "id": "morbark-2070-wood-chipper",
+      "title": "Morbark Model 2070 Wood Chipper",
+      "status": "Manufacturer and model confirmed from photographed decals",
+      "evidence": "The December photos show Morbark MODEL 2070 and a separate decal reading Manufactured by E-Z Beever Company, Winn, Michigan.",
+      "details": [
+        "Tow-behind wood chipper. Model marking: 2070.",
+        "Serial number, year and engine identification are not yet recorded."
+      ],
+      "pending": "Record the machine serial plate and engine model so the correct historical manual can be requested.",
+      "manualNote": "Exact Model 2070 operator manual not verified online. Request the historical manual from Morbark after recording the machine serial.",
+      "photos": [
+        {
+          "sourceFilename": "ef7b61c6-6d1f-43ab-9127-b88a005e10666497716906891062849.jpg",
+          "caption": "Morbark Model 2070 tow-behind wood chipper — overall view",
+          "sourceSha256": "36cd2e4e24fc2f1898d93b98e4614f6fd9ece092a55acf706a0d13f938e4a097",
+          "sourceBytes": 4773408,
+          "sourceSize": [
+            3072,
+            4080
+          ],
+          "sourceExifOrientation": 1,
+          "webFilename": "morbark-2070-wood-chipper-01.jpg",
+          "webSha256": "49bb9858a4605f6e08063aceed72d77d10da7527a58a49202a5d64a86ad0fbda",
+          "webBytes": 1680241,
+          "width": 2259,
+          "height": 3000,
+          "preparation": "EXIF-normalized; full frame retained; maximum 3000 pixels; metadata stripped",
+          "url": "/manus-storage/public/morbark-2070-wood-chipper-01_480dd66f.jpg"
+        },
+        {
+          "sourceFilename": "a5dc7b81-5136-47a9-b0d7-0ae0a8638c8f3152305444690468248.jpg",
+          "caption": "Morbark wood chipper — E-Z Beever Company manufacturer decal",
+          "sourceSha256": "8bf7cc89a1633cc7cd18e33111824f473ff998c7d6df9fef62644ebb21dc73d3",
+          "sourceBytes": 3519666,
+          "sourceSize": [
+            3072,
+            4080
+          ],
+          "sourceExifOrientation": 1,
+          "webFilename": "morbark-2070-wood-chipper-02.jpg",
+          "webSha256": "041d7ebe38b264bd52ca230b08fa653f443c7bfcd81248167fd8e3d368a14cb9",
+          "webBytes": 1170922,
+          "width": 2259,
+          "height": 3000,
+          "preparation": "EXIF-normalized; full frame retained; maximum 3000 pixels; metadata stripped",
+          "url": "/manus-storage/public/morbark-2070-wood-chipper-02_12d937e2.jpg"
+        },
+        {
+          "sourceFilename": "de9019c7-d6a8-429f-ae2f-409e241f65563825475150939739868.jpg",
+          "caption": "Morbark wood chipper — MODEL 2070 decal",
+          "sourceSha256": "8d3c7b26b4fcc216c9ff36ae1f2a714dcf671f4dd34024ce92e63eb0cf0d3e65",
+          "sourceBytes": 4344305,
+          "sourceSize": [
+            3072,
+            4080
+          ],
+          "sourceExifOrientation": 1,
+          "webFilename": "morbark-2070-wood-chipper-03.jpg",
+          "webSha256": "1dd7f6b36bf38b65e16d83e073c23a43822509331c1bb870b61e665a00f6bf19",
+          "webBytes": 1415355,
+          "width": 2259,
+          "height": 3000,
+          "preparation": "EXIF-normalized; full frame retained; maximum 3000 pixels; metadata stripped",
+          "url": "/manus-storage/public/morbark-2070-wood-chipper-03_9969cf62.jpg"
+        }
+      ],
+      "manuals": [
+        {
+          "kind": "request",
+          "title": "Request the correct Model 2070 manual from Morbark",
+          "url": "https://www.morbark.com/morbark-request-manual/",
+          "note": "Official request form, not a manual download. Model and serial number are required. Customer Support: 800.255.8839; inquire@morbark.com. No request has been sent. Modern Beever and 2070XL manuals have not been substituted."
+        }
+      ],
+      "manualVerifiedDate": "2026-12-02"
+    },
+    {
+      "id": "big-tex-14lx-dump-trailer",
+      "title": "Big Tex 14LX Dump Trailer",
+      "status": "Manufacturer, model and label weights confirmed",
+      "evidence": "The December photos show the Big Tex 14LX model and weight label.",
+      "details": [
+        "Manufacturer: Big Tex. Model: 14LX.",
+        "This trailer's label states GVWR 14,000 lb — gross vehicle weight rating, not payload.",
+        "This trailer's label states net payload 9,860 lb, evenly distributed.",
+        "VIN and year are not yet recorded. Chalk markings are not a VIN or a towing-capacity determination."
+      ],
+      "pending": "Record the VIN/data plate and year; verify applicable manual revision before relying on model-family instructions.",
+      "manualNote": "Official Big Tex dump-trailer family manual found; exact year/VIN and fitted-component applicability still need confirmation.",
+      "photos": [
+        {
+          "sourceFilename": "cdf754af-41ff-4b01-8bf8-02374706b604116238438524432908.jpg",
+          "caption": "Big Tex 14LX dump trailer — overall view",
+          "sourceSha256": "9567df6b92e3f259e8cb2c93898f9316d80f19540ceeb5a2e87dd93361ce45f6",
+          "sourceBytes": 4626875,
+          "sourceSize": [
+            4080,
+            3072
+          ],
+          "sourceExifOrientation": 1,
+          "webFilename": "big-tex-14lx-dump-trailer-01.jpg",
+          "webSha256": "5f97addd8b335cd41c9c156daf2a36c1d09d88dbf93fded88e116f736aa78f10",
+          "webBytes": 1633647,
+          "width": 3000,
+          "height": 2259,
+          "preparation": "EXIF-normalized; full frame retained; maximum 3000 pixels; metadata stripped",
+          "url": "/manus-storage/public/big-tex-14lx-dump-trailer-01_35791f38.jpg"
+        },
+        {
+          "sourceFilename": "7f08c656-a458-4922-91e9-87326b9df25d1635163012810810521.jpg",
+          "caption": "Big Tex dump trailer — warning labels and chalk markings; chalk is not a VIN",
+          "sourceSha256": "34e5f79a8666776b12df2851f18c724882434c1b113dbe40f8a519d8a0410076",
+          "sourceBytes": 4551543,
+          "sourceSize": [
+            3072,
+            4080
+          ],
+          "sourceExifOrientation": 1,
+          "webFilename": "big-tex-14lx-dump-trailer-02.jpg",
+          "webSha256": "d72f8b84711f50c34908a9e009bcd7ab754c30d114589fe6197b931de210ca8f",
+          "webBytes": 1596071,
+          "width": 2259,
+          "height": 3000,
+          "preparation": "EXIF-normalized; full frame retained; maximum 3000 pixels; metadata stripped",
+          "url": "/manus-storage/public/big-tex-14lx-dump-trailer-02_14e6095b.jpg"
+        },
+        {
+          "sourceFilename": "bded73ed-4fbd-421c-b6a5-62eb3c4b9ced3937252699255922374.jpg",
+          "caption": "Big Tex 14LX dump trailer — model, GVWR 14,000 lb and net payload 9,860 lb label",
+          "sourceSha256": "319129e06314c5dfd532f888197b9f55cb1f39d42271723f6d3645ab6151c7ae",
+          "sourceBytes": 3978121,
+          "sourceSize": [
+            3072,
+            4080
+          ],
+          "sourceExifOrientation": 1,
+          "webFilename": "big-tex-14lx-dump-trailer-03.jpg",
+          "webSha256": "7826c392fa13c8167aa2ebace5505897ebaf1cf34f622caca0e08571620f9e71",
+          "webBytes": 1305268,
+          "width": 2259,
+          "height": 3000,
+          "preparation": "EXIF-normalized; full frame retained; maximum 3000 pixels; metadata stripped",
+          "url": "/manus-storage/public/big-tex-14lx-dump-trailer-03_932c5e24.jpg"
+        }
+      ],
+      "manuals": [
+        {
+          "kind": "operator",
+          "title": "Big Tex Dump Trailer Owner’s Manual — March 2020 PDF",
+          "url": "https://bigtextrailers.com/wp-content/uploads/2023/11/Big-Tex-Trailers_Owners-Manual_2020-Dump-Trailers-2.pdf",
+          "note": "Official manufacturer dump-trailer-family manual, not a verified 14LX-specific edition. Preserve this trailer’s label values: GVWR 14,000 lb and net payload 9,860 lb evenly distributed; do not substitute current catalog payload."
+        }
+      ],
+      "manualVerifiedDate": "2026-12-02"
+    },
+    {
+      "id": "walk-behind-weed-eater",
+      "title": "Walk-Behind Weed Eater / Wheeled String Trimmer",
+      "status": "Equipment purpose confirmed by owner; machine make and model unknown",
+      "evidence": "Owner identified this as the walk-behind weed eater. The engine label reviewed earlier reads Tecumseh Vector XL/C.",
+      "details": [
+        "Engine label: Tecumseh Vector XL/C. Exact stamped engine model/serial has not yet been recorded.",
+        "The trimmer's manufacturer and model are unknown. This is a separate machine from the pressure washer."
+      ],
+      "pending": "Record both the trimmer identification plate and the stamped engine model/serial.",
+      "manualNote": "Manual pending — the engine family label alone does not identify the entire trimmer or its exact engine version.",
+      "photos": [
+        {
+          "sourceFilename": "a6369e84-050e-4eb1-98ec-d4173a332a9c4872461454258450279_compressed.jpg",
+          "caption": "Walk-behind weed eater / wheeled string trimmer — Tecumseh Vector XL/C engine",
+          "sourceSha256": "394477e8dc3bc66f65015aaba904ee7a74acc117fe9edfb9f6917e4496f0948d",
+          "sourceBytes": 918724,
+          "sourceSize": [
+            1920,
+            1445
+          ],
+          "sourceExifOrientation": 1,
+          "webFilename": "walk-behind-weed-eater-01.jpg",
+          "webSha256": "99a32bc35124e56b013e490814e3bb0efc035ce8b2807023a7ae571a439ff238",
+          "webBytes": 989292,
+          "width": 1920,
+          "height": 1445,
+          "preparation": "EXIF-normalized; full frame retained; maximum 3000 pixels; metadata stripped",
+          "url": "/manus-storage/public/walk-behind-weed-eater-01_5d5c6eb1.jpg"
+        }
+      ]
+    },
+    {
+      "id": "gasoline-pressure-washer",
+      "title": "Gasoline Pressure Washer — Subaru EA190V Engine",
+      "status": "Engine model confirmed; pressure-washer make and model unknown",
+      "evidence": "Supplied photo identifies a gasoline pressure washer with electric start and a Subaru EA190V engine.",
+      "details": [
+        "Engine: Subaru EA190V. Electric start is documented from the photo.",
+        "Pressure-washer manufacturer, model, pressure/flow ratings and engine serial are not yet recorded."
+      ],
+      "pending": "Record the pressure-washer/pump identification plate and engine serial. Do not infer pressure or flow ratings from the engine model.",
+      "manualNote": "Subaru EA175V/EA190V engine owner’s manual found. This is engine documentation only; the complete pressure-washer/pump manual is still pending.",
+      "photos": [
+        {
+          "sourceFilename": "207bacbf-2e7a-4163-88ec-2b2c2a910c668529573435290708861_compressed.jpg",
+          "caption": "Gasoline pressure washer with electric start — Subaru EA190V engine",
+          "sourceSha256": "801e652092cc167520fffc97e27b73e76ed1a597e21706fd8fc98eb9ecd92863",
+          "sourceBytes": 838057,
+          "sourceSize": [
+            1920,
+            1445
+          ],
+          "sourceExifOrientation": 1,
+          "webFilename": "gasoline-pressure-washer-01.jpg",
+          "webSha256": "ede02b87a08cdf8aa20539ae01d07d0d144434ee6e8be550caefb35976b6009a",
+          "webBytes": 899963,
+          "width": 1920,
+          "height": 1445,
+          "preparation": "EXIF-normalized; full frame retained; maximum 3000 pixels; metadata stripped",
+          "url": "/manus-storage/public/gasoline-pressure-washer-01_2f2f5fff.jpg"
+        }
+      ],
+      "manuals": [
+        {
+          "kind": "engine",
+          "title": "Subaru EA175V / EA190V engine owner’s manual — PDF mirror",
+          "url": "https://www.ischughes.com/uploads/pdfs/Aerators/XT5/XT-5%20Subaru%20EA175V-EA190V-Owners.pdf",
+          "note": "Manufacturer-authored manual hosted by Industrial Services Company, covering EA175V/EA190V engines and electric-start variants. The manufacturer-listed PDF link was broken. Exact engine specification variant is unconfirmed. This does not cover the washer pump, hose system or machine-specific controls."
+        }
+      ],
+      "manualVerifiedDate": "2026-12-02"
+    }
+  ]
+}

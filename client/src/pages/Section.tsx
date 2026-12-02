@@ -9,8 +9,8 @@ import { ArrowLeft, ChevronRight, FileText, MapPin, Home, Wrench, Shield, Drople
 import RequestQuoteButton from "@/components/RequestQuoteButton";
 import { Streamdown } from "streamdown";
 import manualData from "@/data/manual-data.json";
-import Layout from "@/components/Layout";
 import NotFound from "@/pages/NotFound";
+import EquipmentPhotoGallery, { type EquipmentPhoto } from "@/components/EquipmentPhotoGallery";
 
 // Define types for the manual data structure
 interface ManualItem {
@@ -24,6 +24,9 @@ interface ManualSubsection {
   content: string;
   intro?: string;
   items?: ManualItem[];
+  images?: EquipmentPhoto[];
+  gallery?: boolean;
+  manualContent?: string;
 }
 
 interface ManualSection {
@@ -36,25 +39,41 @@ interface ManualSection {
 
 export default function Section() {
   const [match, params] = useRoute("/section/:id");
-  
-  if (!match || !params) return <NotFound />;
+  const sectionId = params?.id;
 
-  const sectionId = params.id;
-  const section = manualData.sections.find(s => s.id === sectionId) as ManualSection | undefined;
-
-  if (!section) return <NotFound />;
-
-  // Scroll to top when section changes
+  // Honor direct links and search results, including same-section hash navigation.
   useEffect(() => {
-    window.scrollTo(0, 0);
+    const scroll = () => {
+      const rawId = window.location.hash.slice(1);
+      let id = rawId;
+      try { id = decodeURIComponent(rawId); } catch { /* Keep invalid hashes harmless. */ }
+      const target = id ? document.getElementById(id) : null;
+      if (target) target.scrollIntoView({ block: "start" });
+      else window.scrollTo(0, 0);
+    };
+    let frame = window.requestAnimationFrame(scroll);
+    const scheduleScroll = () => {
+      window.cancelAnimationFrame(frame);
+      frame = window.requestAnimationFrame(scroll);
+    };
+    const events = ["hashchange", "popstate", "pushState", "replaceState"];
+    events.forEach(event => window.addEventListener(event, scheduleScroll));
+    return () => {
+      window.cancelAnimationFrame(frame);
+      events.forEach(event => window.removeEventListener(event, scheduleScroll));
+    };
   }, [sectionId]);
+
+  if (!match || !params) return <NotFound />;
+  const section = manualData.sections.find(s => s.id === sectionId) as ManualSection | undefined;
+  if (!section) return <NotFound />;
 
   // Helper to get icon for section
   const getSectionIcon = (id: string) => {
     if (id.includes("overview")) return <Home className="h-6 w-6" />;
     if (id.includes("map") || id.includes("location")) return <MapPin className="h-6 w-6" />;
     if (id.includes("legal") || id.includes("deed")) return <FileText className="h-6 w-6" />;
-    if (id.includes("maintenance") || id.includes("repair")) return <Wrench className="h-6 w-6" />;
+    if (id.includes("maintenance") || id.includes("repair") || id.includes("equipment")) return <Wrench className="h-6 w-6" />;
     if (id.includes("security") || id.includes("access")) return <Shield className="h-6 w-6" />;
     if (id.includes("water") || id.includes("plumbing")) return <Droplet className="h-6 w-6" />;
     if (id.includes("electric") || id.includes("power")) return <Zap className="h-6 w-6" />;
@@ -63,7 +82,7 @@ export default function Section() {
   };
 
   return (
-    <Layout>
+    <>
       <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
         {/* Breadcrumb & Header */}
         <div className="space-y-4">
@@ -92,6 +111,18 @@ export default function Section() {
         </div>
 
         <Separator />
+
+        {section.id === "equipment-machinery" && (
+          <div className="space-y-2 max-w-xl">
+            <label htmlFor="equipment-jump" className="text-sm font-medium">Jump to equipment</label>
+            <select id="equipment-jump" aria-label="Jump to equipment" defaultValue=""
+              className="w-full rounded-md border border-input bg-background text-foreground p-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              onChange={(event) => { window.location.hash = event.target.value; }}>
+              <option value="" disabled>Select an item ({section.subsections.length})</option>
+              {section.subsections.map(sub => <option key={sub.id} value={sub.id}>{sub.title}</option>)}
+            </select>
+          </div>
+        )}
 
         {/* Main Content */}
         <div className="grid grid-cols-1 lg:grid-cols-5 gap-8">
@@ -145,7 +176,7 @@ export default function Section() {
               }
 
               return (
-                <Card key={idx} className={`overflow-hidden border-border/60 shadow-sm hover:shadow-md transition-shadow duration-300 ${isCriticalWaterHeater ? 'border-red-200 dark:border-red-900/50 bg-red-50/30 dark:bg-red-900/10' : ''}`}>
+                <Card key={subsection.id} id={subsection.id} className={`scroll-mt-24 overflow-hidden border-border/60 shadow-sm hover:shadow-md transition-shadow duration-300 ${isCriticalWaterHeater ? 'border-red-200 dark:border-red-900/50 bg-red-50/30 dark:bg-red-900/10' : ''}`}>
                   <CardHeader className={`bg-muted/30 border-b border-border/40 pb-4 ${isCriticalWaterHeater ? 'bg-red-100/50 dark:bg-red-900/20' : ''}`}>
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                       <CardTitle className={`font-serif text-xl ${isCriticalWaterHeater ? 'text-red-700 dark:text-red-400 flex items-center gap-2' : 'text-primary'}`}>
@@ -200,7 +231,10 @@ export default function Section() {
                   )}
 
                   {/* Render subsection images if they exist */}
-                  {(subsection as any).images && (subsection as any).images.length > 0 && (
+                  {subsection.gallery && subsection.images && (
+                    <EquipmentPhotoGallery title={subsection.title} photos={subsection.images} />
+                  )}
+                  {!subsection.gallery && (subsection as any).images && (subsection as any).images.length > 0 && (
                     <div className="mt-6 space-y-4">
                       <h4 className="font-medium text-foreground">{subsection.title} Photos</h4>
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -219,6 +253,11 @@ export default function Section() {
                         ))}
                       </div>
                     </div>
+                  )}
+                  {subsection.manualContent && (
+                    <article className="prose prose-sm prose-stone dark:prose-invert max-w-none text-sm rounded-md bg-primary/5 p-4 break-words">
+                      <Streamdown>{subsection.manualContent}</Streamdown>
+                    </article>
                   )}
                 </CardContent>
               </Card>
@@ -257,11 +296,6 @@ export default function Section() {
                         key={idx} 
                         href={`#${sub.id}`} 
                         className="text-sm text-muted-foreground hover:text-primary py-1.5 border-l-2 border-transparent hover:border-primary pl-3 transition-all duration-200"
-                        onClick={(e) => {
-                          e.preventDefault();
-                          // In a real implementation, we'd add IDs to the subsection cards
-                          // For now, just a visual link
-                        }}
                       >
                         {sub.title}
                       </a>
@@ -288,6 +322,6 @@ export default function Section() {
           </div>
         </div>
       </div>
-    </Layout>
+    </>
   );
 }
