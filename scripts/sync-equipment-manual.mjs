@@ -16,7 +16,7 @@ const section = {
   id: inventory.sectionId,
   title: inventory.title,
   content: '',
-  intro: `**${inventory.items.length} equipment entries · ${photoCount} photographs** from the November 20 and December 1, 2026 batches. Each item has its own photos and identification notes. Tap a photo to enlarge it; matching manual links and their limitations are directly below the photos.\n\n**Details still to record:** exact storage locations, serial numbers, purchase dates, working condition and service history. Backgrounds in photos have not been used to assign locations or map pins. The roller/aerator and auger identifications remain tentative.\n\n**Maintenance records:** no service intervals or replacement dates have been assigned without verified model information and service history. Record actual work in Work History or the owner's Property Tasks, using the equipment name. The wood-splitter manual remains a priority once its identification plates are available.`,
+  intro: `**${inventory.items.length} equipment entries · ${photoCount} photographs.** The 14 photographed entries retain the November 20 and December 1, 2026 batches. A provisional tractor entry was added December 5; its exact identity and photos are still needed. Tap a photo to enlarge it; matching manual links and their limitations are directly below the photos.\n\n**Details still to record:** exact storage locations, serial numbers, purchase dates, working condition and service history. Backgrounds in photos have not been used to assign locations or map pins. The roller/aerator and auger identifications remain tentative.\n\n**Maintenance records:** the larger equipment and attachments now have a Maintenance History panel below their manual references. Tell Manus which machine, what was done and when; confirmed work is recorded once and appears both here and in [Work History](/work-history). You can also use the [Equipment Maintenance page](/equipment-maintenance). There are no fabricated past service records, and no service intervals or replacement dates have been assigned without verified model information and service history. Future work belongs in the owner's Property Tasks until completed. The wood-splitter manual remains a priority once its identification plates are available.`,
   subsections: inventory.items.map(item => {
     if (identities.has(item.id)) throw new Error('Duplicate equipment id: ' + item.id);
     identities.add(item.id);
@@ -40,6 +40,6 @@ const section = {
 const existingIndex = manual.sections.findIndex(candidate => candidate.id === section.id);
 if (existingIndex < 0) manual.sections.push(section);
 else manual.sections[existingIndex] = section;
-manual.metadata.updated = 'December 2, 2026';
+manual.metadata.updated = 'December 5, 2026';
 fs.writeFileSync(manualPath, JSON.stringify(manual, null, 2) + '\n');
 console.log(`Synced ${inventory.items.length} equipment entries and ${photoCount} unique photos; existing sections preserved.`);

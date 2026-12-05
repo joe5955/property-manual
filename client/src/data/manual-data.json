@@ -2,7 +2,7 @@
   "title": "San Juan County, Washington - Private Property",
   "metadata": {
     "created": "February 13, 2026",
-    "updated": "December 2, 2026",
+    "updated": "December 5, 2026",
     "owner": "Shady Cove LLC"
   },
   "sections": [
@@ -1074,8 +1074,16 @@
       "id": "equipment-machinery",
       "title": "Equipment & Machinery",
       "content": "",
-      "intro": "**14 equipment entries · 21 photographs** from the November 20 and December 1, 2026 batches. Each item has its own photos and identification notes. Tap a photo to enlarge it; matching manual links and their limitations are directly below the photos.\n\n**Details still to record:** exact storage locations, serial numbers, purchase dates, working condition and service history. Backgrounds in photos have not been used to assign locations or map pins. The roller/aerator and auger identifications remain tentative.\n\n**Maintenance records:** no service intervals or replacement dates have been assigned without verified model information and service history. Record actual work in Work History or the owner's Property Tasks, using the equipment name. The wood-splitter manual remains a priority once its identification plates are available.",
+      "intro": "**15 equipment entries · 21 photographs.** The 14 photographed entries retain the November 20 and December 1, 2026 batches. A provisional tractor entry was added December 5; its exact identity and photos are still needed. Tap a photo to enlarge it; matching manual links and their limitations are directly below the photos.\n\n**Details still to record:** exact storage locations, serial numbers, purchase dates, working condition and service history. Backgrounds in photos have not been used to assign locations or map pins. The roller/aerator and auger identifications remain tentative.\n\n**Maintenance records:** the larger equipment and attachments now have a Maintenance History panel below their manual references. Tell Manus which machine, what was done and when; confirmed work is recorded once and appears both here and in [Work History](/work-history). You can also use the [Equipment Maintenance page](/equipment-maintenance). There are no fabricated past service records, and no service intervals or replacement dates have been assigned without verified model information and service history. Future work belongs in the owner's Property Tasks until completed. The wood-splitter manual remains a priority once its identification plates are available.",
       "subsections": [
+        {
+          "id": "tractor-identification-pending",
+          "title": "Tractor — Identification Pending",
+          "content": "**Identification:** Owner mentioned a tractor; exact unit not yet identified\n\nAdded for the owner-requested maintenance workflow on December 5, 2026. This is a provisional tractor record, not an identification from the November/December photographs.\n\nMake, model, serial number and distinguishing name have not been supplied.\n\nIf there is more than one tractor, confirm which unit before recording work here.\n\n**Next details to record:** Confirm which tractor this record represents and provide its name/model or an identification photo when convenient.",
+          "gallery": true,
+          "images": [],
+          "manualContent": "Manual pending — no tractor make or model has been assumed."
+        },
         {
           "id": "hydraulic-wood-splitter",
           "title": "Hydraulic Wood Splitter",

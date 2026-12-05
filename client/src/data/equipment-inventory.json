@@ -8,6 +8,20 @@
   "recordedDate": "2026-12-02",
   "items": [
     {
+      "id": "tractor-identification-pending",
+      "title": "Tractor — Identification Pending",
+      "status": "Owner mentioned a tractor; exact unit not yet identified",
+      "evidence": "Added for the owner-requested maintenance workflow on December 5, 2026. This is a provisional tractor record, not an identification from the November/December photographs.",
+      "details": [
+        "Make, model, serial number and distinguishing name have not been supplied.",
+        "If there is more than one tractor, confirm which unit before recording work here."
+      ],
+      "pending": "Confirm which tractor this record represents and provide its name/model or an identification photo when convenient.",
+      "manualNote": "Manual pending — no tractor make or model has been assumed.",
+      "photos": [],
+      "sourceNote": "Owner requested per-equipment maintenance records and used a tractor as the example on 2026-12-05."
+    },
+    {
       "id": "hydraulic-wood-splitter",
       "title": "Hydraulic Wood Splitter",
       "status": "Equipment type confirmed; make and model unknown",
@@ -618,5 +632,6 @@
       ],
       "manualVerifiedDate": "2026-12-02"
     }
-  ]
+  ],
+  "updatedDate": "2026-12-05"
 }

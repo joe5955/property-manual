@@ -1,7 +1,8 @@
-import { and, asc, desc, eq } from "drizzle-orm";
+import { and, asc, desc, eq, isNull } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
 import { InsertUser, users } from "../drizzle/schema";
 import { ENV } from './_core/env';
+import { getMaintenanceEquipment } from "../shared/equipment";
 
 let _db: ReturnType<typeof drizzle> | null = null;
 
@@ -231,11 +232,12 @@ export type WorkRecordFilters = {
   category?: string;
   location?: string;
   needsReview?: boolean;
+  equipmentId?: string | null;
 };
 
-export async function getWorkRecords(filters: WorkRecordFilters = {}): Promise<WorkRecord[]> {
-  const db = await getDb();
-  if (!db) return [];
+export async function getWorkRecords(filters: WorkRecordFilters = {}, database?: ReturnType<typeof drizzle>): Promise<WorkRecord[]> {
+  const db = database ?? await getDb();
+  if (!db) throw new Error("Database not available");
 
   const conditions = [];
   if (filters.category) conditions.push(eq(workRecords.category, filters.category));
@@ -243,13 +245,28 @@ export async function getWorkRecords(filters: WorkRecordFilters = {}): Promise<W
   if (filters.needsReview !== undefined) {
     conditions.push(eq(workRecords.needsReview, filters.needsReview ? 1 : 0));
   }
+  if (filters.equipmentId !== undefined) {
+    validateWorkRecordEquipment(filters.equipmentId);
+    conditions.push(filters.equipmentId === null ? isNull(workRecords.equipmentId) : eq(workRecords.equipmentId, filters.equipmentId));
+  }
 
   const query = db.select().from(workRecords);
   const filtered = conditions.length > 0 ? query.where(and(...conditions)) : query;
+  // Preserve the historical archive ordering; machine histories show the newest work first.
+  if (typeof filters.equipmentId === "string") {
+    return filtered.orderBy(desc(workRecords.sortDate), desc(workRecords.id));
+  }
   return filtered.orderBy(asc(workRecords.sortDate), asc(workRecords.id));
 }
 
+function validateWorkRecordEquipment(equipmentId: string | null | undefined) {
+  if (equipmentId != null && !getMaintenanceEquipment(equipmentId)) {
+    throw new Error("Equipment must be in the maintenance catalog");
+  }
+}
+
 export async function createWorkRecord(record: InsertWorkRecord): Promise<number> {
+  validateWorkRecordEquipment(record.equipmentId);
   const db = await getDb();
   if (!db) throw new Error("Database not available");
   const result = await db.insert(workRecords).values(record);
@@ -257,9 +274,65 @@ export async function createWorkRecord(record: InsertWorkRecord): Promise<number
 }
 
 export async function updateWorkRecord(id: number, data: Partial<InsertWorkRecord>): Promise<void> {
+  validateWorkRecordEquipment(data.equipmentId);
   const db = await getDb();
   if (!db) throw new Error("Database not available");
   await db.update(workRecords).set(data).where(eq(workRecords.id, id));
+}
+
+export class WorkRecordSourceKeyConflictError extends Error {
+  constructor() {
+    super("This source key already belongs to a different work record. Use a new key for new work.");
+    this.name = "WorkRecordSourceKeyConflictError";
+  }
+}
+
+function isDuplicateKeyError(error: unknown): boolean {
+  if (!error || typeof error !== "object") return false;
+  const failure = error as { code?: string; errno?: number; cause?: unknown };
+  return failure.code === "ER_DUP_ENTRY" || failure.errno === 1062 ||
+    (failure.cause !== undefined && failure.cause !== error && isDuplicateKeyError(failure.cause));
+}
+
+/** Compare persisted content, not generated timestamps; blank optional text is stored as null. */
+export function equipmentMaintenanceContentMatches(existing: WorkRecord, record: InsertWorkRecord): boolean {
+  return existing.equipmentId === (record.equipmentId ?? null) &&
+    existing.sortDate === record.sortDate &&
+    existing.dateLabel === record.dateLabel &&
+    existing.title === record.title &&
+    existing.description === (record.description ?? null) &&
+    existing.notes === (record.notes ?? null) &&
+    existing.sourceText === (record.sourceText ?? null) &&
+    existing.location === (record.location ?? "Property-wide") &&
+    existing.category === (record.category ?? "other") &&
+    existing.needsReview === (record.needsReview ?? 0) &&
+    existing.sourceImageUrl === (record.sourceImageUrl ?? null) &&
+    existing.sourceImageFilename === (record.sourceImageFilename ?? null);
+}
+
+/**
+ * The sourceKey unique index arbitrates races: attempt INSERT first, never a check-then-insert.
+ * A duplicate returns the original id only if all submitted content matches, without updating it.
+ * The optional connection permits rollback-only smoke tests against a caller-owned transaction.
+ */
+export async function createEquipmentMaintenanceRecord(
+  record: InsertWorkRecord & { equipmentId: string },
+  database?: ReturnType<typeof drizzle>,
+): Promise<{ id: number; existing: boolean }> {
+  validateWorkRecordEquipment(record.equipmentId);
+  const db = database ?? await getDb();
+  if (!db) throw new Error("Database not available");
+  try {
+    const result = await db.insert(workRecords).values(record);
+    return { id: Number(result[0].insertId), existing: false };
+  } catch (error) {
+    if (!isDuplicateKeyError(error)) throw error;
+    const [existing] = await db.select().from(workRecords)
+      .where(eq(workRecords.sourceKey, record.sourceKey)).limit(1);
+    if (!existing) throw error;
+    if (!equipmentMaintenanceContentMatches(existing, record)) throw new WorkRecordSourceKeyConflictError();
+    return { id: existing.id, existing: true };
+  }
 }
 
 export async function deleteWorkRecord(id: number): Promise<void> {

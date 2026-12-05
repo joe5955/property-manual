@@ -194,6 +194,14 @@ export default function Layout({ children, fullBleed = false }: LayoutProps) {
                 </div>
               </Link>
 
+              <Link href="/equipment-maintenance" className={cn(
+                "flex items-center gap-3 px-3 py-2.5 rounded-md text-sm font-medium transition-colors",
+                location === "/equipment-maintenance" ? "bg-sidebar-accent text-sidebar-accent-foreground shadow-sm" : "text-muted-foreground hover:bg-sidebar-accent/50 hover:text-sidebar-foreground"
+              )}>
+                <Wrench className="h-4 w-4" />
+                <span>Equipment Maintenance</span>
+              </Link>
+
               <Link href="/tasks">
                 <div
                   className={cn(

@@ -1,4 +1,5 @@
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { Link, useSearch } from "wouter";
 import { trpc } from "@/lib/trpc";
 import { useAuth } from "@/_core/hooks/useAuth";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -9,6 +10,7 @@ import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { useToast } from "@/components/ui/use-toast";
 import { groupWorkRecordsByLocation } from "./workHistoryGrouping";
+import { maintenanceEquipment, getMaintenanceEquipment } from "@shared/equipment";
 import {
   AlertTriangle,
   ExternalLink,
@@ -83,6 +85,9 @@ export default function WorkHistory() {
   const utils = trpc.useUtils();
   const fileInputRef = useRef<HTMLInputElement>(null);
 
+  const search = useSearch();
+  const requestedEquipment = new URLSearchParams(search).get("equipment");
+  const [filterEquipment, setFilterEquipment] = useState(() => getMaintenanceEquipment(requestedEquipment)?.id ?? "");
   const [searchTerm, setSearchTerm] = useState("");
   const [filterCategory, setFilterCategory] = useState("");
   const [filterLocation, setFilterLocation] = useState("");
@@ -98,30 +103,41 @@ export default function WorkHistory() {
   const [formDescription, setFormDescription] = useState("");
   const [formCategory, setFormCategory] = useState("other");
   const [formLocation, setFormLocation] = useState("Property-wide");
+  const [formEquipment, setFormEquipment] = useState("");
   const [formSourceImageUrl, setFormSourceImageUrl] = useState("");
   const [formSourceImageFilename, setFormSourceImageFilename] = useState("");
   const [formSourceText, setFormSourceText] = useState("");
   const [formNeedsReview, setFormNeedsReview] = useState(false);
   const [formNotes, setFormNotes] = useState("");
 
-  const { data: records = [], isLoading } = trpc.workRecords.list.useQuery({});
+  const { data: records = [], isLoading, error: loadError } = trpc.workRecords.list.useQuery({});
   const createMutation = trpc.workRecords.create.useMutation();
   const updateMutation = trpc.workRecords.update.useMutation();
   const deleteMutation = trpc.workRecords.delete.useMutation();
   const uploadMutation = trpc.workRecords.uploadSource.useMutation();
+
+  useEffect(() => { setFilterEquipment(getMaintenanceEquipment(requestedEquipment)?.id ?? ""); }, [requestedEquipment]);
+  useEffect(() => {
+    if (isLoading) return;
+    const id = window.location.hash.slice(1);
+    if (!/^work-record-\d+$/.test(id)) return;
+    const frame = requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ block: "start" }));
+    return () => cancelAnimationFrame(frame);
+  }, [isLoading, records, filterEquipment]);
 
   const filteredRecords = useMemo(() => {
     const term = searchTerm.trim().toLowerCase();
     return records.filter((record) => {
       if (filterCategory && record.category !== filterCategory) return false;
       if (filterLocation && record.location !== filterLocation) return false;
+      if (filterEquipment && record.equipmentId !== filterEquipment) return false;
       if (reviewOnly && !record.needsReview) return false;
       if (!term) return true;
-      return [record.title, record.description, record.location, record.notes, record.sourceText]
+      return [record.title, record.description, record.location, record.notes, record.sourceText, getMaintenanceEquipment(record.equipmentId)?.title]
         .filter(Boolean)
         .some((value) => value!.toLowerCase().includes(term));
     });
-  }, [records, searchTerm, filterCategory, filterLocation, reviewOnly]);
+  }, [records, searchTerm, filterCategory, filterLocation, filterEquipment, reviewOnly]);
 
   const groupedRecords = useMemo(() => {
     return groupWorkRecordsByLocation(filteredRecords);
@@ -145,6 +161,7 @@ export default function WorkHistory() {
     setFormDescription("");
     setFormCategory("other");
     setFormLocation("Property-wide");
+    setFormEquipment("");
     setFormSourceImageUrl("");
     setFormSourceImageFilename("");
     setFormSourceText("");
@@ -161,6 +178,7 @@ export default function WorkHistory() {
     setFormDescription(record.description ?? "");
     setFormCategory(record.category);
     setFormLocation(record.location);
+    setFormEquipment(record.equipmentId ?? "");
     setFormSourceImageUrl(record.sourceImageUrl ?? "");
     setFormSourceImageFilename(record.sourceImageFilename ?? "");
     setFormSourceText(record.sourceText ?? "");
@@ -210,6 +228,7 @@ export default function WorkHistory() {
         description: formDescription.trim() || undefined,
         category: formCategory,
         location: formLocation,
+        equipmentId: formEquipment || null,
         sourceImageUrl,
         sourceImageFilename,
         sourceText: formSourceText.trim() || undefined,
@@ -226,6 +245,7 @@ export default function WorkHistory() {
       }
 
       await utils.workRecords.list.invalidate();
+      await utils.equipmentMaintenance.list.invalidate();
       resetForm();
     } catch (error: any) {
       toast({
@@ -243,6 +263,7 @@ export default function WorkHistory() {
     try {
       await deleteMutation.mutateAsync({ id });
       await utils.workRecords.list.invalidate();
+      await utils.equipmentMaintenance.list.invalidate();
       toast({ title: "Work record deleted", description: `“${title}” was removed.` });
     } catch {
       toast({ title: "Delete failed", description: "The work record could not be deleted.", variant: "destructive" });
@@ -314,6 +335,14 @@ export default function WorkHistory() {
                 <select value={formLocation} onChange={(event) => setFormLocation(event.target.value)} className="h-10 w-full rounded-md border border-input bg-background px-3 text-sm">
                   {knownLocations.map((location) => <option key={location} value={location}>{location}</option>)}
                 </select>
+              </div>
+              <div className="space-y-2 md:col-span-2">
+                <label htmlFor="work-equipment" className="text-sm font-medium">Equipment (optional)</label>
+                <select id="work-equipment" value={formEquipment} onChange={(event) => { setFormEquipment(event.target.value); if (event.target.value) setFormCategory("equipment"); }} className="h-10 w-full rounded-md border border-input bg-background px-3 text-sm">
+                  <option value="">Not linked to equipment</option>
+                  {maintenanceEquipment.map((item) => <option key={item.id} value={item.id}>{item.title}</option>)}
+                </select>
+                <p className="text-xs text-muted-foreground">Linked records also appear in that machine's Maintenance History. Choose only a confirmed machine.</p>
               </div>
             </div>
 
@@ -391,6 +420,10 @@ export default function WorkHistory() {
           <option value="">All locations</option>
           {knownLocations.map((location) => <option key={location} value={location}>{location}</option>)}
         </select>
+        <select aria-label="Filter by equipment" value={filterEquipment} onChange={(event) => setFilterEquipment(event.target.value)} className="h-9 max-w-full rounded-md border border-input bg-background px-3 text-sm">
+          <option value="">All equipment / work</option>
+          {maintenanceEquipment.map((item) => <option key={item.id} value={item.id}>{item.title}</option>)}
+        </select>
         <label className="flex items-center gap-2 text-sm">
           <input type="checkbox" checked={reviewOnly} onChange={(event) => setReviewOnly(event.target.checked)} className="h-4 w-4" />
           Needs review only
@@ -405,6 +438,8 @@ export default function WorkHistory() {
 
       {isLoading ? (
         <div className="flex justify-center py-16"><Loader2 className="h-8 w-8 animate-spin text-muted-foreground" /></div>
+      ) : loadError ? (
+        <p role="alert" className="rounded-md border border-destructive/30 p-4 text-sm">Work history could not be loaded. Please reload; no records have been changed.</p>
       ) : filteredRecords.length === 0 ? (
         <div className="py-16 text-center">
           <History className="mx-auto mb-4 h-16 w-16 text-muted-foreground/30" />
@@ -423,7 +458,7 @@ export default function WorkHistory() {
               </div>
               <div className="space-y-4 border-l-2 border-primary/20 pl-5">
                 {locationRecords.map((record) => (
-                  <Card key={record.id} className="relative overflow-hidden transition-shadow hover:shadow-md">
+                  <Card key={record.id} id={`work-record-${record.id}`} className="relative scroll-mt-24 overflow-hidden transition-shadow hover:shadow-md">
                     <div className="absolute left-0 top-0 h-full w-1 bg-primary/60" />
                     <CardContent className="p-5">
                       <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
@@ -432,6 +467,9 @@ export default function WorkHistory() {
                             <span className="text-sm font-semibold text-primary">{record.dateLabel}</span>
                             <Badge variant="secondary">{labelForCategory(record.category)}</Badge>
                             <Badge variant="outline" className="gap-1"><MapPin className="h-3 w-3" /> {record.location}</Badge>
+                            {getMaintenanceEquipment(record.equipmentId) && (
+                              <Link href={`/equipment-maintenance?equipment=${encodeURIComponent(record.equipmentId!)}`} className="text-xs font-medium text-primary hover:underline">{getMaintenanceEquipment(record.equipmentId)?.title} · maintenance</Link>
+                            )}
                             {record.needsReview && (
                               <Badge className="gap-1 border-amber-300 bg-amber-100 text-amber-900 hover:bg-amber-100 dark:border-amber-900 dark:bg-amber-950 dark:text-amber-200">
                                 <AlertTriangle className="h-3 w-3" /> Needs review

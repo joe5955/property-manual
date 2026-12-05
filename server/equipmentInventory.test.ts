@@ -15,14 +15,25 @@ const photos = inventory.items.flatMap((item: any) => item.photos);
 
 // Exact counts deliberately describe this owner-provided batch, not the estate's full inventory.
 describe("November/December equipment batch", () => {
-  it("adds one separate category with the complete 14-item, 21-photo batch", () => {
+  it("retains the complete 14-item, 21-photo batch and adds one clearly provisional tractor", () => {
     expect(section.title).toBe("Equipment & Machinery");
     expect(manual.sections.filter((s: any) => s.id === inventory.sectionId)).toHaveLength(1);
-    expect(inventory.items).toHaveLength(14);
-    expect(section.subsections).toHaveLength(14);
+    expect(inventory.items.filter((item: any) => item.photos.length > 0)).toHaveLength(14);
+    expect(inventory.items).toHaveLength(15);
+    expect(section.subsections).toHaveLength(15);
     expect(photos).toHaveLength(21);
-    expect(new Set(inventory.items.map((item: any) => item.id)).size).toBe(14);
+    expect(new Set(inventory.items.map((item: any) => item.id)).size).toBe(15);
     expect(inventory.sourceBatches).toEqual(["2026-11-20", "2026-12-01"]);
+  });
+
+  it("does not invent the tractor model, photographs, or completed service", () => {
+    const tractor = getItem("tractor-identification-pending");
+    expect(tractor.photos).toEqual([]);
+    expect(tractor.status).toContain("exact unit not yet identified");
+    expect(tractor.evidence).toContain("not an identification from");
+    expect(tractor.manualNote).toContain("no tractor make or model has been assumed");
+    expect(getSub(tractor.id).content).toContain("more than one tractor");
+    expect(section.intro).toContain("no fabricated past service records");
   });
 
   it("keeps each unique uploaded photograph with its correct individual equipment entry", () => {

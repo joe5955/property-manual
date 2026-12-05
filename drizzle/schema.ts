@@ -1,4 +1,4 @@
-import { int, bigint, mysqlEnum, mysqlTable, text, timestamp, varchar, float, uniqueIndex } from "drizzle-orm/mysql-core";
+import { int, bigint, mysqlEnum, mysqlTable, text, timestamp, varchar, float, uniqueIndex, index } from "drizzle-orm/mysql-core";
 
 /**
  * Core user table backing auth flow.
@@ -174,6 +174,8 @@ export const workRecords = mysqlTable("work_records", {
   title: varchar("title", { length: 255 }).notNull(),
   description: text("description"),
   category: varchar("category", { length: 64 }).notNull().default("other"),
+  /** Explicit stable inventory link; historical records remain unlinked until verified. */
+  equipmentId: varchar("equipmentId", { length: 128 }),
   location: varchar("location", { length: 160 }).notNull().default("Property-wide"),
   /** Archived photograph of the handwritten source page. */
   sourceImageUrl: text("sourceImageUrl"),
@@ -187,6 +189,7 @@ export const workRecords = mysqlTable("work_records", {
   updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
 }, (table) => ({
   sourceKeyUnique: uniqueIndex("work_records_source_key_unique").on(table.sourceKey),
+  equipmentIdIndex: index("work_records_equipment_id_idx").on(table.equipmentId),
 }));
 export type WorkRecord = typeof workRecords.$inferSelect;
 export type InsertWorkRecord = typeof workRecords.$inferInsert;

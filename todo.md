@@ -15,8 +15,12 @@
 - [ ] **Water:** Photo of the Main House Shutoff Valve
 
 ## Features
-- [ ] **Maintenance Log:** Create a dashboard to view and add maintenance records
-- [ ] **Item Integration:** Link maintenance history to individual items (e.g., Rinnai Water Heater)
+- [x] **Maintenance Log:** Equipment Maintenance page and per-equipment histories reuse Work History records; owner/admin entry with duplicate-retry protection (December 5, 2026)
+- [x] **Equipment Item Integration:** Link completed work to larger machines/attachments by stable equipment ID and show history below each equipment's photos/manuals
+- [ ] **Appliance Item Integration:** Extend linked histories to individual building appliances (e.g., Rinnai Water Heater); not included in the equipment rollout
+- [ ] **Tractor identification:** Confirm which tractor, make/model and distinguishing name; provisional entry has no fabricated photographs or service
+- [ ] **Task linkage:** If wanted, link planned Property Tasks to equipment; completion currently does not silently create a maintenance record
+- [ ] **Website-entered maintenance backup:** Reconcile direct website entries into the Git-tracked recovery manifest when backing up live data; GitHub source pushes alone do not back up new DB rows
 
 ## Fieldy Field-Work Workflow
 - [x] Document a practical Fieldy phone-capture, review, and private handoff routine with a property summary template

@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { TrpcContext } from "./_core/context";
+import { maintenanceEquipment } from "../shared/equipment";
 
 const mocks = vi.hoisted(() => ({
   getWorkRecords: vi.fn(),
@@ -41,14 +42,14 @@ import { appRouter } from "./routers";
 
 type AuthenticatedUser = NonNullable<TrpcContext["user"]>;
 
-function createContext(authenticated: boolean): TrpcContext {
+function createContext(authenticated: boolean, role: "admin" | "user" = "admin"): TrpcContext {
   const user: AuthenticatedUser = {
     id: 1,
     openId: "work-history-owner",
     email: "owner@example.com",
     name: "Owner",
     loginMethod: "manus",
-    role: "admin",
+    role,
     createdAt: new Date(),
     updatedAt: new Date(),
     lastSignedIn: new Date(),
@@ -171,5 +172,53 @@ describe("workRecords", () => {
       expect.objectContaining({ sourceKey: "handwritten-2026-09-29-p09-r05", title: "Replaced Pump House roof", needsReview: 0 }),
     ]));
     expect(mocks.importWorkRecords.mock.calls[0][0]).toHaveLength(50);
+  });
+
+  it("passes an explicit equipment filter and an unlinked-only null filter", async () => {
+    const caller = appRouter.createCaller(createContext(false));
+    const equipmentId = maintenanceEquipment[0].id;
+    await caller.workRecords.list({ equipmentId, category: "equipment" });
+    expect(mocks.getWorkRecords).toHaveBeenLastCalledWith({ equipmentId, category: "equipment" });
+    await caller.workRecords.list({ equipmentId: null });
+    expect(mocks.getWorkRecords).toHaveBeenLastCalledWith({ equipmentId: null });
+    await expect(caller.workRecords.list({ equipmentId: "clay-target-thrower" })).rejects.toMatchObject({ code: "BAD_REQUEST" });
+  });
+
+  it("creates and updates explicit equipment links without requiring them on existing APIs", async () => {
+    const caller = appRouter.createCaller(createContext(true));
+    const equipmentId = maintenanceEquipment[0].id;
+    await caller.workRecords.create({ sortDate: "2024-02-29", dateLabel: "February 29, 2024", title: "Verified work", equipmentId });
+    expect(mocks.createWorkRecord).toHaveBeenCalledWith(expect.objectContaining({ equipmentId }));
+    await caller.workRecords.update({ id: 1, equipmentId });
+    expect(mocks.updateWorkRecord).toHaveBeenLastCalledWith(1, { equipmentId });
+    await caller.workRecords.update({ id: 1, equipmentId: null });
+    expect(mocks.updateWorkRecord).toHaveBeenLastCalledWith(1, { equipmentId: null });
+    await caller.workRecords.create({ sortDate: "2024-01-01", dateLabel: "2024", title: "Unlinked work", equipmentId: null });
+    expect(mocks.createWorkRecord).toHaveBeenLastCalledWith(expect.objectContaining({ equipmentId: null }));
+    await expect(caller.workRecords.update({ id: 1, equipmentId: "unknown-machine" })).rejects.toMatchObject({ code: "BAD_REQUEST" });
+  });
+
+  it("rejects impossible calendar dates through both legacy create and update", async () => {
+    const caller = appRouter.createCaller(createContext(true));
+    await expect(caller.workRecords.create({ sortDate: "2023-02-29", dateLabel: "Invalid", title: "Invalid" })).rejects.toMatchObject({ code: "BAD_REQUEST" });
+    await expect(caller.workRecords.update({ id: 1, sortDate: "2024-04-31" })).rejects.toMatchObject({ code: "BAD_REQUEST" });
+    expect(mocks.createWorkRecord).not.toHaveBeenCalled();
+    expect(mocks.updateWorkRecord).not.toHaveBeenCalled();
+  });
+
+  it.each([false, true])("blocks every legacy write, source upload and import for a non-admin (authenticated=%s)", async (authenticated) => {
+    const caller = appRouter.createCaller(createContext(authenticated, "user"));
+    const equipmentId = maintenanceEquipment[0].id;
+    await expect(caller.workRecords.create({ sortDate: "2024-01-01", dateLabel: "2024", title: "Unauthorized", equipmentId })).rejects.toMatchObject({ code: "FORBIDDEN" });
+    await expect(caller.workRecords.update({ id: 1, equipmentId, title: "Unauthorized edit" })).rejects.toMatchObject({ code: "FORBIDDEN" });
+    await expect(caller.workRecords.update({ id: 1, equipmentId: null })).rejects.toMatchObject({ code: "FORBIDDEN" });
+    await expect(caller.workRecords.delete({ id: 1 })).rejects.toMatchObject({ code: "FORBIDDEN" });
+    await expect(caller.workRecords.uploadSource({ filename: "synthetic.jpg", dataUrl: "data:image/jpeg;base64,AA==" })).rejects.toMatchObject({ code: "FORBIDDEN" });
+    await expect(caller.workRecords.importHistoricalSeed()).rejects.toMatchObject({ code: "FORBIDDEN" });
+    expect(mocks.createWorkRecord).not.toHaveBeenCalled();
+    expect(mocks.updateWorkRecord).not.toHaveBeenCalled();
+    expect(mocks.deleteWorkRecord).not.toHaveBeenCalled();
+    expect(mocks.importWorkRecords).not.toHaveBeenCalled();
+    expect(mocks.storagePut).not.toHaveBeenCalled();
   });
 });

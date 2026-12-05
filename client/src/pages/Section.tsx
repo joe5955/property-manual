@@ -11,6 +11,8 @@ import { Streamdown } from "streamdown";
 import manualData from "@/data/manual-data.json";
 import NotFound from "@/pages/NotFound";
 import EquipmentPhotoGallery, { type EquipmentPhoto } from "@/components/EquipmentPhotoGallery";
+import EquipmentMaintenancePanel from "@/components/EquipmentMaintenancePanel";
+import { getMaintenanceEquipment } from "@shared/equipment";
 
 // Define types for the manual data structure
 interface ManualItem {
@@ -258,6 +260,9 @@ export default function Section() {
                     <article className="prose prose-sm prose-stone dark:prose-invert max-w-none text-sm rounded-md bg-primary/5 p-4 break-words">
                       <Streamdown>{subsection.manualContent}</Streamdown>
                     </article>
+                  )}
+                  {section.id === "equipment-machinery" && getMaintenanceEquipment(subsection.id) && (
+                    <EquipmentMaintenancePanel equipmentId={subsection.id} />
                   )}
                 </CardContent>
               </Card>

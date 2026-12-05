@@ -2,15 +2,17 @@ import { z } from "zod";
 import { COOKIE_NAME } from "@shared/const";
 import { getSessionCookieOptions } from "./_core/cookies";
 import { systemRouter } from "./_core/systemRouter";
-import { publicProcedure, protectedProcedure, router } from "./_core/trpc";
+import { adminProcedure, publicProcedure, protectedProcedure, router } from "./_core/trpc";
 import { getMapPins, createMapPin, updateMapPin, deleteMapPin, getMapRoutes, createMapRoute, updateMapRoute, deleteMapRoute, getDocuments, createDocument, deleteDocument, getDocumentById, getVendors, createVendor, updateVendor, deleteVendor, getVendorById, getWorkRecords, createWorkRecord, updateWorkRecord, deleteWorkRecord, importWorkRecords } from "./db";
 import { storagePut } from "./storage";
 import workRecordSeed from "./data/work-records-seed.json";
 import { propertyTasksRouter } from "./routers/propertyTasks";
+import { equipmentMaintenanceRouter, maintenanceEquipmentId, workDate } from "./routers/equipmentMaintenance";
 
 export const appRouter = router({
   system: systemRouter,
   propertyTasks: propertyTasksRouter,
+  equipmentMaintenance: equipmentMaintenanceRouter,
   auth: router({
     me: publicProcedure.query(opts => opts.ctx.user),
     logout: publicProcedure.mutation(({ ctx }) => {
@@ -229,6 +231,7 @@ export const appRouter = router({
         category: z.string().optional(),
         location: z.string().optional(),
         needsReview: z.boolean().optional(),
+        equipmentId: maintenanceEquipmentId.nullable().optional(),
       }))
       .query(async ({ input }) => {
         const records = await getWorkRecords(input);
@@ -238,13 +241,14 @@ export const appRouter = router({
         }));
       }),
 
-    create: protectedProcedure
+    create: adminProcedure
       .input(z.object({
-        sortDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+        sortDate: workDate,
         dateLabel: z.string().min(1),
         title: z.string().min(1),
         description: z.string().optional(),
         category: z.string().default("other"),
+        equipmentId: maintenanceEquipmentId.nullable().optional(),
         location: z.string().default("Property-wide"),
         sourceImageUrl: z.string().optional(),
         sourceImageFilename: z.string().optional(),
@@ -266,14 +270,15 @@ export const appRouter = router({
         return { id };
       }),
 
-    update: protectedProcedure
+    update: adminProcedure
       .input(z.object({
         id: z.number(),
-        sortDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
+        sortDate: workDate.optional(),
         dateLabel: z.string().min(1).optional(),
         title: z.string().min(1).optional(),
         description: z.string().optional(),
         category: z.string().optional(),
+        equipmentId: maintenanceEquipmentId.nullable().optional(),
         location: z.string().optional(),
         sourceImageUrl: z.string().optional(),
         sourceImageFilename: z.string().optional(),
@@ -290,14 +295,14 @@ export const appRouter = router({
         return { success: true };
       }),
 
-    delete: protectedProcedure
+    delete: adminProcedure
       .input(z.object({ id: z.number() }))
       .mutation(async ({ input }) => {
         await deleteWorkRecord(input.id);
         return { success: true };
       }),
 
-    uploadSource: protectedProcedure
+    uploadSource: adminProcedure
       .input(z.object({
         dataUrl: z.string(),
         filename: z.string().min(1),
@@ -314,7 +319,7 @@ export const appRouter = router({
         return { url, filename: input.filename };
       }),
 
-    importHistoricalSeed: protectedProcedure.mutation(async () => {
+    importHistoricalSeed: adminProcedure.mutation(async () => {
       const records = workRecordSeed.map((record) => ({
         ...record,
         needsReview: record.needsReview ? 1 : 0,
